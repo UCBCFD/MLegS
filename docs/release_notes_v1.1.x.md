@@ -91,3 +91,13 @@ input format and solver interfaces wherever possible.
   under `identifiers`.
 - This maintenance patch did not change the numerical solver, input format, or
   documented tutorial commands; the sources under `src/` are identical to v1.1.
+
+## Version 1.1.4
+
+- `chop` now zeroes only the modes beyond the radial truncation on every rank.
+  On a two-dimensional process grid, ranks holding a later radial block
+  previously zeroed that block entirely, and three-dimensional results depended
+  on the rank layout. Results are now the same for any number of ranks.
+- `CITATION.cff` lists only the concept DOI, and the affiliation of S. Lee is
+  Nanyang Technological University.
+- The input format and documented tutorial commands are unchanged.

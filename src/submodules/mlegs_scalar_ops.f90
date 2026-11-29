@@ -15,9 +15,9 @@ contains
     if (s%space(1:1) .eq. 'F') then
       do mm = 1, s%loc_sz(2)
         rc = nrcs(s%loc_st(2)+mm)-s%loc_st(1)+1
-        if (s%loc_st(1) + 1 .le. rc) then
+        if (rc .ge. 1) then
           s%e(rc:, mm, :) = 0.D0
-        else ! s%loc_st(1) + 1 .ge. rc
+        else ! rc .lt. 1
           s%e(:, mm, :) = 0.D0
         endif 
       enddo
